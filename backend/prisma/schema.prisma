@@ -1,0 +1,73 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum ApplicationRole {
+  PROVIDER
+  AGENT
+}
+
+enum ApplicationStatus {
+  PENDING
+  UNDER_REVIEW
+  APPROVED
+  REJECTED
+}
+
+enum UserRoleType {
+  PROVIDER
+  AGENT
+  ADMIN
+}
+
+model User {
+  id                String   @id @db.Uuid
+  fullName          String
+  phone             String?  @unique
+  email             String?  @unique
+  preferredLanguage String   @default("en")
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  roleApplications  RoleApplication[] @relation("Applicant")
+  reviewedApplications RoleApplication[] @relation("ApplicationReviewer")
+
+  roles             UserRole[] @relation("RoleOwner")
+  grantedRoles      UserRole[] @relation("RoleGrantor")
+}
+
+model RoleApplication {
+  id           String            @id @default(cuid())
+  userId       String            @db.Uuid
+  role         ApplicationRole
+  status       ApplicationStatus @default(PENDING)
+  submittedAt  DateTime          @default(now())
+  reviewedAt   DateTime?
+  reviewedById String?           @db.Uuid
+  rejectionReason String?
+
+  user       User  @relation("Applicant", fields: [userId], references: [id], onDelete: Cascade)
+  reviewedBy User? @relation("ApplicationReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+
+  @@index([userId, status])
+  @@index([reviewedById])
+}
+
+model UserRole {
+  id          String       @id @default(cuid())
+  userId      String       @db.Uuid
+  role        UserRoleType
+  grantedAt   DateTime     @default(now())
+  grantedById String?      @db.Uuid
+
+  user      User  @relation("RoleOwner", fields: [userId], references: [id], onDelete: Cascade)
+  grantedBy User? @relation("RoleGrantor", fields: [grantedById], references: [id], onDelete: SetNull)
+
+  @@unique([userId, role])
+  @@index([grantedById])
+}
