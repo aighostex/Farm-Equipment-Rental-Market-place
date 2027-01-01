@@ -1,0 +1,11 @@
+{
+  "expo": {
+    "name": "Farm Equipment Rental",
+    "slug": "farm-equipment-rental",
+    "version": "1.0.0",
+    "platforms": ["ios", "android"],
+    "userInterfaceStyle": "light",
+    "scheme": "farm-equipment-rental",
+    "plugins": ["expo-router"]
+  }
+}
