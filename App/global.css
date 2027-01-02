@@ -1,3 +1,280 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  :root {
+    --color-primary: #237447;
+    --color-primary-pressed: #195936;
+    --color-on-primary: #ffffff;
+    --color-secondary: #e2be71;
+    --color-secondary-pressed: #cea851;
+    --color-secondary-border: #865e22;
+    --color-tertiary: #685344;
+    --color-tertiary-pressed: #f4eee2;
+    --color-canvas: #fcf9f2;
+    --color-ink: #20291f;
+    --color-muted: #4f5b50;
+    --color-disabled: #e5e8df;
+    --color-form-surface: #fffdf7;
+    --color-card-border: #ddc9a6;
+    --color-field-border: #8e7c63;
+    --color-selected: #e8f2e7;
+    --color-error: #96352a;
+    --color-error-surface: #f8e9e4;
+  }
+}
+
+@layer components {
+  .canvas-dot {
+    @apply absolute rounded-full bg-tertiary;
+    opacity: 0.26;
+  }
+
+  .screen-title,
+  .welcome-title,
+  .body-text,
+  .helper-text,
+  .brand-text,
+  .field-label,
+  .field-input,
+  .field-error-text,
+  .auth-link-label,
+  .button-label {
+    @apply font-sans;
+  }
+
+  .screen-title {
+    @apply text-[28px] font-bold leading-[34px] text-ink;
+  }
+
+  .welcome-title {
+    @apply text-[36px] font-bold leading-[41px] text-canvas;
+  }
+
+  .body-text {
+    @apply text-[16px] leading-[24px] text-ink;
+  }
+
+  .helper-text {
+    @apply text-[14px] leading-[20px] text-muted;
+  }
+
+  .brand-text {
+    @apply text-[15px] font-semibold leading-[20px] text-primary;
+  }
+
+  .surface-card {
+    @apply gap-5 rounded-[22px] border p-[20px];
+    border-color: var(--color-card-border);
+    background-color: var(--color-form-surface);
+  }
+
+  .field-label {
+    @apply text-[15px] font-semibold leading-[20px] text-ink;
+  }
+
+  .field-box {
+    @apply min-h-[50px] flex-row items-center rounded-[11px] border;
+    border-color: var(--color-field-border);
+  }
+
+  .field-box-focused {
+    @apply border-primary;
+  }
+
+  .field-box-error {
+    border-color: var(--color-error);
+  }
+
+  .field-input {
+    @apply min-h-[48px] flex-1 px-[12px] py-[10px] text-[16px] leading-[22px] text-ink;
+  }
+
+  .field-error-text {
+    @apply text-[14px] leading-[20px];
+    color: var(--color-error);
+  }
+
+  .form-message {
+    @apply rounded-[11px] px-4 py-3;
+    background-color: var(--color-selected);
+  }
+
+  .form-message-error {
+    background-color: var(--color-error-surface);
+  }
+
+  .method-option {
+    @apply min-h-[48px] flex-1 items-center justify-center rounded-[11px] border px-2 py-2;
+    border-color: var(--color-field-border);
+  }
+
+  .method-option-selected {
+    @apply border-primary;
+    background-color: var(--color-selected);
+  }
+
+  .auth-link {
+    @apply min-h-[48px] justify-center px-2;
+  }
+
+  .auth-link-label {
+    @apply text-[15px] font-semibold leading-[20px] text-primary underline;
+  }
+
+  .auth-back {
+    @apply h-[48px] w-[48px] items-center justify-center self-start rounded-full;
+    background-color: var(--color-selected);
+  }
+
+  .auth-back:active {
+    background-color: var(--color-tertiary-pressed);
+  }
+
+  .button {
+    @apply min-h-[48px] flex-row items-center justify-center gap-2 rounded-xl border px-4 py-3;
+  }
+
+  .button-label {
+    @apply shrink text-center text-[16px] font-semibold leading-[22px];
+  }
+
+  .button-primary {
+    @apply border-primary bg-primary;
+  }
+
+  .button-primary:active {
+    border-color: var(--color-primary-pressed);
+    background-color: var(--color-primary-pressed);
+  }
+
+  .button-primary-foreground {
+    color: var(--color-on-primary);
+  }
+
+  .button-secondary {
+    @apply bg-secondary;
+    border-color: var(--color-secondary-border);
+  }
+
+  .button-secondary:active {
+    background-color: var(--color-secondary-pressed);
+  }
+
+  .button-tertiary {
+    @apply border-tertiary bg-canvas;
+  }
+
+  .button-tertiary:active {
+    background-color: var(--color-tertiary-pressed);
+  }
+
+  .button-disabled {
+    border-color: var(--color-disabled);
+    background-color: var(--color-disabled);
+  }
+
+  .equipment-title {
+    @apply font-sans text-[32px] font-bold leading-[37px] tracking-[-0.65px] text-ink;
+  }
+
+  .equipment-heading {
+    @apply font-sans text-[18px] font-bold leading-[24px] text-ink;
+  }
+
+  .equipment-panel {
+    @apply overflow-hidden rounded-[14px] border;
+    border-color: var(--color-card-border);
+    background-color: var(--color-form-surface);
+  }
+
+  .equipment-divider {
+    @apply h-px;
+    background-color: var(--color-card-border);
+  }
+
+  .equipment-search-row {
+    @apply min-h-[56px] flex-row items-center gap-3 px-3.5;
+  }
+
+  .equipment-search-row-focused {
+    background-color: var(--color-selected);
+  }
+
+  .equipment-search-label {
+    @apply font-sans text-[13px] font-semibold leading-5 text-ink;
+  }
+
+  .equipment-search-input {
+    @apply min-h-[30px] p-0 font-sans text-[16px] leading-6 text-ink;
+  }
+
+  .equipment-icon-button {
+    @apply h-[44px] w-[44px] items-center justify-center rounded-full;
+  }
+
+  .equipment-icon-button:active {
+    background-color: var(--color-tertiary-pressed);
+  }
+
+  .equipment-categories {
+    @apply flex-row flex-wrap justify-between gap-x-1 border-b;
+    border-color: var(--color-card-border);
+  }
+
+  .equipment-category {
+    @apply min-h-[44px] min-w-[44px] items-center justify-center border-b-2 border-transparent px-0.5;
+  }
+
+  .equipment-category-selected {
+    @apply border-primary;
+  }
+
+  .equipment-control-label {
+    @apply font-sans text-[14px] font-semibold leading-5;
+  }
+
+  .equipment-list-row {
+    @apply flex-row items-center gap-3 py-3.5;
+  }
+
+  .equipment-list-row:active {
+    background-color: var(--color-tertiary-pressed);
+  }
+
+  .equipment-list-name {
+    @apply font-sans text-[17px] font-bold leading-[22px] text-ink;
+  }
+
+  .equipment-list-photo,
+  .equipment-detail-photo {
+    @apply overflow-hidden;
+    background-color: var(--color-tertiary-pressed);
+  }
+
+  .equipment-list-photo {
+    @apply aspect-square w-[33%] min-w-[88px] max-w-[144px] rounded-xl;
+  }
+
+  .equipment-detail-photo {
+    @apply aspect-[3/2] rounded-[14px];
+  }
+
+  .equipment-status {
+    @apply flex-row items-center gap-1.5 self-start;
+  }
+
+  .equipment-status-label {
+    @apply shrink font-sans text-[13px] font-semibold leading-[18px];
+  }
+
+  .equipment-rate {
+    @apply font-sans text-[20px] font-bold leading-[25px] text-primary;
+  }
+
+  .equipment-footer {
+    @apply border-t bg-canvas;
+    border-color: var(--color-card-border);
+  }
+}
